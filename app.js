@@ -991,9 +991,10 @@ function App() {
             title={playMode === 'ONLINE' && !roomIsHost ? 'Only the host can restart the match.' : 'Restart the match with the same mode and settings.'}
           >Start Over</button>
         </div>
-        <div className="overflow-x-auto">
-        <div className="flex w-max min-w-full flex-nowrap justify-center gap-0.5 px-1 pb-1">
-          {humanHand.map(card => {
+        <div className="flex flex-col items-center gap-1.5 px-1 pb-1">
+          {[humanHand.slice(0, Math.ceil(humanHand.length / 2)), humanHand.slice(Math.ceil(humanHand.length / 2))].map((row, rowIndex) => row.length > 0 && (
+            <div key={rowIndex} className="flex justify-center gap-1.5">
+              {row.map(card => {
             const isLegal = legalHumanCards.some(c => c.id === card.id);
             const canClick =
               !isCardLanding &&
@@ -1016,8 +1017,9 @@ function App() {
                 }}
               />
             );
-          })}
-        </div>
+              })}
+            </div>
+          ))}
         </div>
       </div>
 
