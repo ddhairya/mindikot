@@ -29,7 +29,7 @@ function CardView({ card, onClick, disabled, isWinning, small, compact }) {
       <div className={`font-extrabold leading-none ${card.color} ${compact ? 'text-base sm:text-xl' : small ? 'text-sm sm:text-base' : 'text-3xl sm:text-4xl'}`}>
         {card.label}
       </div>
-      <div className={`font-semibold leading-none ${card.color} ${compact ? '-mt-[6px] text-[11px] sm:text-sm' : small ? 'text-sm sm:text-base' : 'text-lg sm:text-xl'}`}>
+      <div className={`font-semibold leading-none ${card.color} ${compact ? 'text-[11px] sm:text-sm' : small ? 'text-sm sm:text-base' : 'text-lg sm:text-xl'}`}>
         {card.symbol}
       </div>
     </button>
