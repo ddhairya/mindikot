@@ -19,7 +19,7 @@ function CardView({ card, onClick, disabled, isWinning, small, compact }) {
     <button
       onClick={onClick}
       disabled={disabled}
-      className={`relative bg-white rounded-lg shadow-md border-2 flex flex-col items-center justify-center gap-0 transition-all
+      className={`relative bg-white rounded-lg shadow-md border-2 flex flex-col items-center justify-center transition-all
         ${small ? 'w-8 h-11 p-0.5 text-[11px] sm:w-9 sm:h-13' : compact ? 'w-6 h-9 p-0.5 text-[9px] sm:w-9 sm:h-13 sm:p-1 sm:text-[10px]' : 'w-14 h-20 sm:w-16 sm:h-24 text-sm'}
         ${isWinning ? 'border-amber-400 ring-2 ring-amber-300 scale-105' : 'border-slate-300'}
         ${card.isMindi ? 'bg-amber-50' : ''}
