@@ -19,24 +19,19 @@ function CardView({ card, onClick, disabled, isWinning, small, compact }) {
     <button
       onClick={onClick}
       disabled={disabled}
-      className={`relative bg-white rounded-lg shadow-md border-2 flex flex-col justify-between p-1.5 transition-all
-        ${small ? 'w-12 h-16 text-xs' : compact ? 'w-6 h-9 p-0.5 text-[9px] sm:w-9 sm:h-13 sm:p-1 sm:text-[10px]' : 'w-14 h-20 sm:w-16 sm:h-24 text-sm'}
+      className={`relative bg-white rounded-lg shadow-md border-2 flex flex-col items-center justify-center gap-0 transition-all
+        ${small ? 'w-8 h-11 p-0.5 text-[11px] sm:w-9 sm:h-13' : compact ? 'w-6 h-9 p-0.5 text-[9px] sm:w-9 sm:h-13 sm:p-1 sm:text-[10px]' : 'w-14 h-20 sm:w-16 sm:h-24 text-sm'}
         ${isWinning ? 'border-amber-400 ring-2 ring-amber-300 scale-105' : 'border-slate-300'}
         ${card.isMindi ? 'bg-amber-50' : ''}
         ${disabled ? 'opacity-45 cursor-not-allowed' : 'hover:-translate-y-2 cursor-pointer active:scale-95'}
       `}
     >
-      <div className={`font-bold leading-none ${card.color}`}>
-        {card.label}{card.symbol}
+      <div className={`font-extrabold leading-none ${card.color} ${compact ? 'text-base sm:text-xl' : small ? 'text-sm sm:text-base' : 'text-3xl sm:text-4xl'}`}>
+        {card.label}
       </div>
-      <div className={`text-lg sm:text-xl self-center ${card.color}`}>
+      <div className={`font-semibold leading-none ${card.color} ${compact ? '-mt-[6px] text-[11px] sm:text-sm' : small ? 'text-sm sm:text-base' : 'text-lg sm:text-xl'}`}>
         {card.symbol}
       </div>
-      {card.isMindi && (
-        <span className="absolute bottom-0.5 right-1 text-[9px] font-extrabold text-amber-700">
-          10
-        </span>
-      )}
     </button>
   );
 }
@@ -991,9 +986,9 @@ function App() {
             title={playMode === 'ONLINE' && !roomIsHost ? 'Only the host can restart the match.' : 'Restart the match with the same mode and settings.'}
           >Start Over</button>
         </div>
-        <div className="flex flex-col items-center gap-1.5 px-1 pb-1">
+        <div className="flex flex-col items-center gap-2.5 px-1 pb-1">
           {[humanHand.slice(0, Math.ceil(humanHand.length / 2)), humanHand.slice(Math.ceil(humanHand.length / 2))].map((row, rowIndex) => row.length > 0 && (
-            <div key={rowIndex} className="flex justify-center gap-2">
+            <div key={rowIndex} className="flex justify-center gap-2.5">
               {row.map(card => {
             const isLegal = legalHumanCards.some(c => c.id === card.id);
             const canClick =
