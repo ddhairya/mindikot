@@ -993,7 +993,7 @@ function App() {
         </div>
         <div className="flex flex-col items-center gap-1.5 px-1 pb-1">
           {[humanHand.slice(0, Math.ceil(humanHand.length / 2)), humanHand.slice(Math.ceil(humanHand.length / 2))].map((row, rowIndex) => row.length > 0 && (
-            <div key={rowIndex} className="flex justify-center gap-1.5">
+            <div key={rowIndex} className="flex justify-center gap-2">
               {row.map(card => {
             const isLegal = legalHumanCards.some(c => c.id === card.id);
             const canClick =
