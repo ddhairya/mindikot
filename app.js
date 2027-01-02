@@ -8,6 +8,21 @@ const {
   chooseBotCard
 } = window.GameEngine;
 
+function normalizeTeamMindiCards(cards) {
+  return [0, 1].map(team => {
+    const collected = cards?.[team];
+    if (Array.isArray(collected)) return collected;
+    if (collected && typeof collected === 'object') {
+      return Object.keys(collected)
+        .sort((left, right) => Number(left) - Number(right))
+        .map(key => collected[key]);
+    }
+    // Realtime Database stores empty arrays as null. Keep the UI state renderable.
+    return [];
+  });
+}
+
+
 const CARD_LANDING_DELAY_MS = 140;
 const HATH_COLLECTION_DELAY_MS = 900;
 const BOT_TURN_DELAY_MS = 650;
@@ -195,7 +210,7 @@ function App() {
         setTrumpHiderSeat(game.trumpHiderSeat ?? null); setAwaitingHidePick(!!game.awaitingHidePick);
         setAwaitingRevealChoice(!!game.awaitingRevealChoice); setMustPlayTrump(!!game.mustPlayTrump);
         setTeamMindis(game.teamMindis || [0, 0]); setTeamHaths(game.teamHaths || [0, 0]);
-        setTeamMindiCards(game.teamMindiCards || [[], []]);
+        setTeamMindiCards(normalizeTeamMindiCards(game.teamMindiCards));
         setPlayerHaths(game.playerHaths || []); setDealer(game.dealer || 0);
         setCoatHolder(game.coatHolder ?? null); setBavaniyoHolder(game.bavaniyoHolder ?? null);
         setRoundSummary(game.roundSummary || null); setStatusMsg(game.statusMsg || '');
